@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>Music Manager — Hacker Edition</title>
+
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css"
+</head>
+
+<body>
+
+<!-- MENÚ HACKER -->
+<div id="menuBtn" class="menu-btn">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<div id="sideMenu">
+  <div class="side-title">⚡ Comandos</div>
+
+  <!-- Opciones generales -->
+  <div id="folderBtn" class="menu-option" onclick="pickFolder()">📁 Seleccionar carpeta</div>
+  <div class="menu-option" onclick="scanDuplicates()">🔍 Buscar duplicados</div>
+
+  <!-- Opciones específicas de música -->
+  <div class="menu-option" onclick="organizarMusica()">📂 Organizar música</div>
+  <div class="menu-option" onclick="reiniciar()">♻ Reiniciar</div>
+
+</div>
+
+<!-- INTERFAZ PRINCIPAL -->
+<header id="mainHeader">
+  <h1>MUSIC MANAGER PRO</h1>
+  <p class="lead">Modo SIGMA Hacker activado ⚡</p>
+</header>
+
+<div class="status-box" id="status">Ninguna carpeta seleccionada.</div>
+
+<!-- Explorador -->
+<div id="folderPreview" class="folder-preview"></div>
+
+<!-- Resultados -->
+<div id="results" class="results"></div>
+
+<!-- Barra de eliminación -->
+<div id="deleteBar" style="
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(0,0,0,0.75);
+  padding: 14px;
+  color: white;
+  display: none;
+  border-top: 1px solid #5af0c4;
+  text-align: center;">
+  
+  <span id="deleteCount">0 archivos seleccionados</span>
+  <button id="deleteBtn" style="
+    margin-left: 12px;
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: none;
+    background: #ff4976;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;">🗑 Eliminar</button>
+</div>
+
+<script src="script.js"></script>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const sideMenu = document.getElementById("sideMenu");
+
+menuBtn.addEventListener("click", () => {
+  sideMenu.classList.toggle("open");
+  menuBtn.classList.toggle("active");
+});
+</script>
+
+</body>
+<div id="notif" style="
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #00ffbb;
+    padding: 15px 20px;
+    color: #000;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 16px;
+    display: none;
+    box-shadow: 0px 0px 20px #00ffbb;
+">
+</div>
+
+</html>
